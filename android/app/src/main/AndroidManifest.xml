@@ -1,213 +1,402 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!-- Event reminders and the midnight date change have to be on time. -->
     <uses-permission
-        android:name="android.permission.INTERNET"/>
-    <uses-permission
-        android:name="android.permission.ACCESS_NETWORK_STATE"/>
-    <uses-permission
-        android:name="android.permission.VIBRATE"/>
-    <uses-permission
-        android:name="android.permission.WAKE_LOCK"/>
-    <uses-permission
-        android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
-    <uses-permission
-        android:name="android.permission.SCHEDULE_EXACT_ALARM"/>
+        android:name="android.permission.SCHEDULE_EXACT_ALARM"
+        android:maxSdkVersion="32" />
+    <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
+
     <application
-        android:label="Ethiopian Calendar"
         android:name="${applicationName}"
-        android:icon="@mipmap/launcher_icon"
-        android:roundIcon="@mipmap/launcher_icon"
-        android:theme="@style/AppTheme"
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:theme="@style/NormalTheme"
         tools:targetApi="31">
-        <service
-            android:name="dev.fluttercommunity.plus.androidalarmmanager.AlarmService"
-            android:permission="android.permission.BIND_JOB_SERVICE"
-            android:exported="false"/>
-        <receiver
-            android:name="dev.fluttercommunity.plus.androidalarmmanager.AlarmBroadcastReceiver"
-            android:exported="false"/>
-        <receiver
-            android:name="dev.fluttercommunity.plus.androidalarmmanager.RebootBroadcastReceiver"
-            android:enabled="false"
-            android:exported="false">
-            <intent-filter>
-                <action
-                    android:name="android.intent.action.BOOT_COMPLETED"/>
-            </intent-filter>
-        </receiver>
+
         <activity
             android:name=".MainActivity"
-            android:exported="true"
-            android:launchMode="singleTop"
-            android:taskAffinity=""
-            android:theme="@style/LaunchTheme"
             android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|locale|layoutDirection|fontScale|screenLayout|density|uiMode"
+            android:exported="true"
             android:hardwareAccelerated="true"
+            android:launchMode="singleTop"
+            android:theme="@style/LaunchTheme"
             android:windowSoftInputMode="adjustResize">
             <meta-data
                 android:name="io.flutter.embedding.android.NormalTheme"
-                android:resource="@style/NormalTheme"/>
-            <meta-data
-                android:name="io.flutter.embedding.android.SplashScreenDrawable"
-                android:resource="@drawable/launch_background"/>
-            <intent-filter
-                android:autoVerify="true">
-                <action android:name="android.intent.action.MAIN"/>
-                <category android:name="android.intent.category.LAUNCHER"/>
+                android:resource="@style/NormalTheme" />
+            <!-- For "flutter run", which does not know about the icons below. The
+                 scheme keeps launchers from showing it as one more icon. -->
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <data android:scheme="flutter-run" />
             </intent-filter>
         </activity>
-        <!-- flutter_android_widgets:start -->
-        <receiver android:name=".MyHomeWidgetProvider" android:exported="true">
+
+        <!-- The app's icon at each time of the day. AppIcon.kt keeps exactly one of them on. -->
+        <activity-alias
+            android:name=".IconSunrise"
+            android:enabled="true"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher"
+            android:label="@string/app_name"
+            android:targetActivity=".MainActivity">
             <intent-filter>
-                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
-                <action android:name="com.anexon.ethio_cal.MyHomeWidgetProvider.ACTION_REFRESH"/>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
-            <meta-data android:name="android.appwidget.provider"
-                android:resource="@xml/appwidget_provider_my_home_widget_provider"/>
-        </receiver>
-        <receiver android:name=".MyHomeWidgetDarkProvider" android:exported="true">
+        </activity-alias>
+        <activity-alias
+            android:name=".IconDay"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_day"
+            android:label="@string/app_name"
+            android:targetActivity=".MainActivity">
             <intent-filter>
-                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
-                <action android:name="com.anexon.ethio_cal.MyHomeWidgetDarkProvider.ACTION_REFRESH"/>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
-            <meta-data android:name="android.appwidget.provider"
-                android:resource="@xml/appwidget_provider_my_home_widget_dark_provider"/>
-        </receiver>
-        <receiver android:name=".MyHomeWidgetGlassyProvider" android:exported="true">
+        </activity-alias>
+        <activity-alias
+            android:name=".IconEvening"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_evening"
+            android:label="@string/app_name"
+            android:targetActivity=".MainActivity">
             <intent-filter>
-                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
-                <action android:name="com.anexon.ethio_cal.MyHomeWidgetGlassyProvider.ACTION_REFRESH"/>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
-            <meta-data android:name="android.appwidget.provider"
-                android:resource="@xml/appwidget_provider_my_home_widget_glassy_provider"/>
-        </receiver>
-        <receiver android:name=".MyHomeWidgetGlassyDarkProvider" android:exported="true">
+        </activity-alias>
+
+        <activity
+            android:name=".WidgetConfigActivity"
+            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|locale|layoutDirection|fontScale|screenLayout|density|uiMode"
+            android:excludeFromRecents="true"
+            android:exported="true"
+            android:taskAffinity=""
+            android:theme="@style/NormalTheme">
             <intent-filter>
-                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
-                <action android:name="com.anexon.ethio_cal.MyHomeWidgetGlassyDarkProvider.ACTION_REFRESH"/>
+                <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" />
             </intent-filter>
-            <meta-data android:name="android.appwidget.provider"
-                android:resource="@xml/appwidget_provider_my_home_widget_glassy_dark_provider"/>
-        </receiver>
-        <receiver android:name=".MyHomeWidgetDayProvider" android:exported="true">
+        </activity>
+
+        <receiver
+            android:name=".widget.Ticker"
+            android:exported="false">
             <intent-filter>
-                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
-                <action android:name="com.anexon.ethio_cal.MyHomeWidgetDayProvider.ACTION_REFRESH"/>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                <action android:name="android.app.action.SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED" />
             </intent-filter>
-            <meta-data android:name="android.appwidget.provider"
-                android:resource="@xml/appwidget_provider_my_home_widget_day_provider"/>
         </receiver>
-        <receiver android:name=".MyHomeWidgetDayDarkProvider" android:exported="true">
+        <receiver
+            android:name=".reminder.ReminderReceiver"
+            android:exported="false" />
+
+        <!-- Generated by tool/build_widget_resources.mjs -->
+        <!-- widgets:start -->
+        <receiver
+            android:name=".widget.TodayWidget"
+            android:exported="true"
+            android:label="@string/widget_today">
             <intent-filter>
-                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
-                <action android:name="com.anexon.ethio_cal.MyHomeWidgetDayDarkProvider.ACTION_REFRESH"/>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
-            <meta-data android:name="android.appwidget.provider"
-                android:resource="@xml/appwidget_provider_my_home_widget_day_dark_provider"/>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_today" />
         </receiver>
-        <receiver android:name=".MyHomeWidgetDayGlassyProvider" android:exported="true">
+        <receiver
+            android:name=".widget.MonthWidget"
+            android:exported="true"
+            android:label="@string/widget_month">
             <intent-filter>
-                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
-                <action android:name="com.anexon.ethio_cal.MyHomeWidgetDayGlassyProvider.ACTION_REFRESH"/>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
-            <meta-data android:name="android.appwidget.provider"
-                android:resource="@xml/appwidget_provider_my_home_widget_day_glassy_provider"/>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_month" />
         </receiver>
-        <receiver android:name=".MyHomeWidgetDayGlassyDarkProvider" android:exported="true">
+        <receiver
+            android:name=".widget.ClockWidget"
+            android:exported="true"
+            android:label="@string/widget_clock">
             <intent-filter>
-                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
-                <action android:name="com.anexon.ethio_cal.MyHomeWidgetDayGlassyDarkProvider.ACTION_REFRESH"/>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
-            <meta-data android:name="android.appwidget.provider"
-                android:resource="@xml/appwidget_provider_my_home_widget_day_glassy_dark_provider"/>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_clock" />
         </receiver>
-        <receiver android:name=".ProgressEthiopianWidgetProvider" android:exported="true">
+        <receiver
+            android:name=".widget.HolidayWidget"
+            android:exported="true"
+            android:label="@string/widget_holiday">
             <intent-filter>
-                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
-                <action android:name="com.anexon.ethio_cal.ProgressEthiopianWidgetProvider.ACTION_REFRESH"/>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
-            <meta-data android:name="android.appwidget.provider"
-                android:resource="@xml/appwidget_provider_progress_ethiopian"/>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_holiday" />
         </receiver>
-        <receiver android:name=".ProgressGregorianWidgetProvider" android:exported="true">
+        <receiver
+            android:name=".widget.YearDotsWidget"
+            android:exported="true"
+            android:label="@string/widget_year">
             <intent-filter>
-                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
-                <action android:name="com.anexon.ethio_cal.ProgressGregorianWidgetProvider.ACTION_REFRESH"/>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
-            <meta-data android:name="android.appwidget.provider"
-                android:resource="@xml/appwidget_provider_progress_gregorian"/>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_year" />
         </receiver>
-        <receiver android:name=".ProgressEthiopianWidgetDarkProvider" android:exported="true">
+        <receiver
+            android:name=".widget.DualWidget"
+            android:exported="true"
+            android:label="@string/widget_dual">
             <intent-filter>
-                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
-                <action android:name="com.anexon.ethio_cal.ProgressEthiopianWidgetDarkProvider.ACTION_REFRESH"/>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
-            <meta-data android:name="android.appwidget.provider"
-                android:resource="@xml/appwidget_provider_progress_ethiopian_dark"/>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_dual" />
         </receiver>
-        <receiver android:name=".ProgressGregorianWidgetDarkProvider" android:exported="true">
+        <receiver
+            android:name=".widget.FastingWidget"
+            android:exported="true"
+            android:label="@string/widget_fasting">
             <intent-filter>
-                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
-                <action android:name="com.anexon.ethio_cal.ProgressGregorianWidgetDarkProvider.ACTION_REFRESH"/>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
-            <meta-data android:name="android.appwidget.provider"
-                android:resource="@xml/appwidget_provider_progress_gregorian_dark"/>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_fasting" />
         </receiver>
-        <receiver android:name=".ProgressEthiopianWidgetGlassyProvider" android:exported="true">
+        <receiver
+            android:name=".widget.AgendaWidget"
+            android:exported="true"
+            android:label="@string/widget_agenda">
             <intent-filter>
-                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
-                <action android:name="com.anexon.ethio_cal.ProgressEthiopianWidgetGlassyProvider.ACTION_REFRESH"/>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
-            <meta-data android:name="android.appwidget.provider"
-                android:resource="@xml/appwidget_provider_progress_ethiopian_glassy"/>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_agenda" />
         </receiver>
-        <receiver android:name=".ProgressGregorianWidgetGlassyProvider" android:exported="true">
+        <receiver
+            android:name=".widget.EventWidget"
+            android:exported="true"
+            android:label="@string/widget_event">
             <intent-filter>
-                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
-                <action android:name="com.anexon.ethio_cal.ProgressGregorianWidgetGlassyProvider.ACTION_REFRESH"/>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
-            <meta-data android:name="android.appwidget.provider"
-                android:resource="@xml/appwidget_provider_progress_gregorian_glassy"/>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_event" />
         </receiver>
-        <receiver android:name=".ProgressEthiopianWidgetGlassyDarkProvider" android:exported="true">
+        <receiver
+            android:name=".widget.GeezWidget"
+            android:exported="true"
+            android:label="@string/widget_geez">
             <intent-filter>
-                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
-                <action android:name="com.anexon.ethio_cal.ProgressEthiopianWidgetGlassyDarkProvider.ACTION_REFRESH"/>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
-            <meta-data android:name="android.appwidget.provider"
-                android:resource="@xml/appwidget_provider_progress_ethiopian_glassy_dark"/>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_geez" />
         </receiver>
-        <receiver android:name=".ProgressGregorianWidgetGlassyDarkProvider" android:exported="true">
+        <receiver
+            android:name=".MyHomeWidgetProvider"
+            android:exported="true"
+            android:label="@string/widget_date_light">
             <intent-filter>
-                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
-                <action android:name="com.anexon.ethio_cal.ProgressGregorianWidgetGlassyDarkProvider.ACTION_REFRESH"/>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
-            <meta-data android:name="android.appwidget.provider"
-                android:resource="@xml/appwidget_provider_progress_gregorian_glassy_dark"/>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_date_light" />
         </receiver>
-        <!-- flutter_android_widgets:end -->
+        <receiver
+            android:name=".MyHomeWidgetDarkProvider"
+            android:exported="true"
+            android:label="@string/widget_date_dark">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_date_dark" />
+        </receiver>
+        <receiver
+            android:name=".MyHomeWidgetGlassyProvider"
+            android:exported="true"
+            android:label="@string/widget_date_glass">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_date_glass" />
+        </receiver>
+        <receiver
+            android:name=".MyHomeWidgetGlassyDarkProvider"
+            android:exported="true"
+            android:label="@string/widget_date_glass_dark">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_date_glass_dark" />
+        </receiver>
+        <receiver
+            android:name=".MyHomeWidgetDayProvider"
+            android:exported="true"
+            android:label="@string/widget_day_light">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_day_light" />
+        </receiver>
+        <receiver
+            android:name=".MyHomeWidgetDayDarkProvider"
+            android:exported="true"
+            android:label="@string/widget_day_dark">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_day_dark" />
+        </receiver>
+        <receiver
+            android:name=".MyHomeWidgetDayGlassyProvider"
+            android:exported="true"
+            android:label="@string/widget_day_glass">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_day_glass" />
+        </receiver>
+        <receiver
+            android:name=".MyHomeWidgetDayGlassyDarkProvider"
+            android:exported="true"
+            android:label="@string/widget_day_glass_dark">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_day_glass_dark" />
+        </receiver>
+        <receiver
+            android:name=".ProgressEthiopianWidgetProvider"
+            android:exported="true"
+            android:label="@string/widget_eth_progress_light">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_eth_progress_light" />
+        </receiver>
+        <receiver
+            android:name=".ProgressEthiopianWidgetDarkProvider"
+            android:exported="true"
+            android:label="@string/widget_eth_progress_dark">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_eth_progress_dark" />
+        </receiver>
+        <receiver
+            android:name=".ProgressEthiopianWidgetGlassyProvider"
+            android:exported="true"
+            android:label="@string/widget_eth_progress_glass">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_eth_progress_glass" />
+        </receiver>
+        <receiver
+            android:name=".ProgressEthiopianWidgetGlassyDarkProvider"
+            android:exported="true"
+            android:label="@string/widget_eth_progress_glass_dark">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_eth_progress_glass_dark" />
+        </receiver>
+        <receiver
+            android:name=".ProgressGregorianWidgetProvider"
+            android:exported="true"
+            android:label="@string/widget_greg_progress_light">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_greg_progress_light" />
+        </receiver>
+        <receiver
+            android:name=".ProgressGregorianWidgetDarkProvider"
+            android:exported="true"
+            android:label="@string/widget_greg_progress_dark">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_greg_progress_dark" />
+        </receiver>
+        <receiver
+            android:name=".ProgressGregorianWidgetGlassyProvider"
+            android:exported="true"
+            android:label="@string/widget_greg_progress_glass">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_greg_progress_glass" />
+        </receiver>
+        <receiver
+            android:name=".ProgressGregorianWidgetGlassyDarkProvider"
+            android:exported="true"
+            android:label="@string/widget_greg_progress_glass_dark">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_greg_progress_glass_dark" />
+        </receiver>
+        <!-- widgets:end -->
+
         <meta-data
             android:name="flutterEmbedding"
-            android:value="2"/>
-        <meta-data
-            android:name="app_name"
-            android:value="Ethiopian Calendar"/>
+            android:value="2" />
     </application>
-    <queries>
-        <intent>
-            <action
-                android:name="android.intent.action.PROCESS_TEXT"/>
-            <data
-                android:mimeType="text/plain"/>
-        </intent>
-        <intent>
-            <action
-                android:name="android.intent.action.VIEW"/>
-            <data
-                android:scheme="https"/>
-        </intent>
-    </queries>
 </manifest>

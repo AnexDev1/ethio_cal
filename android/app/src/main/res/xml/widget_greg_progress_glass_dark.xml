@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:configure="com.softwareguy.zare.WidgetConfigActivity"
+    android:description="@string/widget_greg_progress_glass_dark_about"
+    android:initialLayout="@layout/widget_image"
+    android:minWidth="276dp"
+    android:minHeight="130dp"
+    android:minResizeWidth="57dp"
+    android:minResizeHeight="57dp"
+    android:previewImage="@drawable/preview_greg_progress_glass_dark"
+    android:resizeMode="horizontal|vertical"
+    android:targetCellWidth="4"
+    android:targetCellHeight="2"
+    android:updatePeriodMillis="1800000"
+    android:widgetCategory="home_screen"
+    android:widgetFeatures="reconfigurable|configuration_optional"
+    tools:targetApi="31" />
