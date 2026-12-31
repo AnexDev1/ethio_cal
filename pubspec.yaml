@@ -1,10 +1,8 @@
-name: ethio_cal
-description: "A new Flutter project."
-# The following line prevents the package from being accidentally published to
-# pub.dev using `flutter pub publish`. This is preferred for private packages.
-publish_to: "none" # Remove this line if you wish to publish to pub.dev
+name: zare
+description: "The Ethiopian calendar for your home screen."
+publish_to: "none"
 
-version: 1.0.0+1
+version: 2.0.0+2
 
 environment:
   sdk: ^3.8.1
@@ -12,46 +10,30 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-
-  cupertino_icons: ^1.0.8
-  flutter_android_widgets: ^0.0.2
-  ethiopian_calendar: ^0.0.2
-  flutter_launcher_icons: ^0.14.4
-  android_alarm_manager_plus: ^5.0.0
-  ethiopian_datetime: ^1.0.3
-  go_router: ^17.0.1
-  intl: ^0.18.1
-  google_fonts: ^6.3.3
-  provider: ^6.1.5+1
+  flutter_localizations:
+    sdk: flutter
+  provider: ^6.1.5
+  share_plus: ^12.0.0
   shared_preferences: ^2.5.4
-  flutter_native_splash: ^2.4.7
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
-  build_runner: ^2.4.0
-  flutter_lints: ^5.0.0
-
-# Override build ecosystem to newer versions compatible with Dart 3.9+
-dependency_overrides:
-  build: ^4.0.0
-  build_resolvers: ^2.5.0
-  build_runner_core: ^9.0.0
-
-flutter_native_splash:
-  color: "#ffffff"
-  image: assets/icon/calendar.png
-  android: true
-
-flutter_icons:
-  android: true
-  ios: true
-  image_path: assets/icon/calendar.png
+  flutter_lints: ^6.0.0
 
 flutter:
   uses-material-design: true
-
-  # To add assets to your application, add an assets section, like this:
   assets:
-    - assets/icon/calendar.png
-  #   - images/a_dot_ham.jpeg
+    - assets/data/calendar.json
+    - assets/icon/flower.png
+    - assets/icon/mark.png
+  fonts:
+    - family: Flex
+      fonts:
+        - asset: assets/fonts/RobotoFlex-Regular.ttf
+    - family: EthiopicSans
+      fonts:
+        - asset: assets/fonts/NotoSansEthiopic-VF.ttf
+    - family: EthiopicSerif
+      fonts:
+        - asset: assets/fonts/NotoSerifEthiopic-VF.ttf

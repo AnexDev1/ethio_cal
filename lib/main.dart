@@ -1,54 +1,64 @@
-import 'package:ethio_cal/my_widgets.dart';
-import 'package:ethio_cal/services/update_widget_background.dart';
-import 'package:ethio_cal/services/widget_service.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_android_widgets/flutter_android_widgets.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:provider/provider.dart';
-import 'package:ethio_cal/providers/theme_provider.dart';
-import 'package:ethio_cal/utils/app_router.dart';
-import 'package:android_alarm_manager_plus/android_alarm_manager_plus.dart';
 
-void main() async {
+import 'app/app_state.dart';
+import 'app/theme.dart';
+import 'core/calendar/calendar_data.dart';
+import 'screens/onboarding.dart';
+import 'screens/shell.dart';
+import 'screens/studio_screen.dart';
+
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-
-  // Register all widget definitions so styles sync on hot restart / app resume
-  WidgetUpdater.initialize(widgets: allWidgets);
-  HomeWidgetData.autoUpdate = true;
-
-  await AndroidAlarmManager.initialize();
-  await WidgetService.updateHomeWidget();
-
-  await AndroidAlarmManager.periodic(
-    const Duration(hours: 1),
-    0,
-    updateWidgetBackground,
-    startAt: DateTime.now().add(const Duration(seconds: 5)),
-    exact: true,
-    wakeup: true,
-    rescheduleOnReboot: true,
-  );
-
-  final themeProvider = ThemeProvider();
-  await themeProvider.init();
-
-  runApp(
-    ChangeNotifierProvider.value(value: themeProvider, child: const MyApp()),
-  );
+  await CalendarData.load();
+  final state = await AppState.load();
+  state.syncNow();
+  // WidgetConfigActivity starts the app on this route to edit a single widget.
+  final configuring = WidgetsBinding.instance.platformDispatcher.defaultRouteName == '/widget-config';
+  runApp(ChangeNotifierProvider.value(value: state, child: ZareApp(configuring: configuring)));
 }
 
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+class ZareApp extends StatefulWidget {
+  const ZareApp({super.key, this.configuring = false});
+  final bool configuring;
+  @override
+  State<ZareApp> createState() => _ZareAppState();
+}
+
+class _ZareAppState extends State<ZareApp> {
+  late int _month = context.read<AppState>().today.month;
 
   @override
   Widget build(BuildContext context) {
-    final themeProvider = Provider.of<ThemeProvider>(context);
-
-    return MaterialApp.router(
+    final app = context.app;
+    return MaterialApp(
+      title: 'Zare',
       debugShowCheckedModeBanner: false,
-      theme: themeProvider.lightTheme,
-      darkTheme: themeProvider.darkTheme,
-      themeMode: themeProvider.themeMode,
-      routerConfig: AppRouter.router,
+      theme: buildTheme(Tone.light, _month),
+      darkTheme: buildTheme(Tone.night, _month),
+      themeMode: app.themeMode,
+      // Flutter has no Oromo or Tigrinya of its own; its few built-in labels
+      // use the nearest language that it does have.
+      locale: Locale(app.lang == 'am' || app.lang == 'ti' ? 'am' : 'en'),
+      supportedLocales: const [Locale('am'), Locale('en')],
+      localizationsDelegates: GlobalMaterialLocalizations.delegates,
+      builder: (context, child) => AnnotatedRegion<SystemUiOverlayStyle>(
+        value: (Theme.of(context).brightness == Brightness.dark ? SystemUiOverlayStyle.light : SystemUiOverlayStyle.dark).copyWith(systemNavigationBarColor: Colors.transparent),
+        // Very large text still has to leave room for seven days in a row.
+        child: MediaQuery.withClampedTextScaling(maxScaleFactor: 1.35, child: child!)),
+      onGenerateInitialRoutes: (_) => [
+        MaterialPageRoute(builder: (_) => widget.configuring ? const WidgetConfigScreen() : _Home(onMonth: (m) => m == _month ? null : setState(() => _month = m))),
+      ],
+      onGenerateRoute: (_) => null,
     );
   }
+}
+
+class _Home extends StatelessWidget {
+  const _Home({required this.onMonth});
+  final ValueChanged<int> onMonth;
+  @override
+  Widget build(BuildContext context) => context.app.onboarded ? Shell(onMonth: onMonth) : const Onboarding();
 }
