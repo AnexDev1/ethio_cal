@@ -1,0 +1,313 @@
+{
+ "languages": [
+  "am",
+  "om",
+  "ti",
+  "en"
+ ],
+ "months": {
+  "am": [ "መስከረም", "ጥቅምት", "ኅዳር", "ታኅሣሥ", "ጥር", "የካቲት", "መጋቢት", "ሚያዝያ", "ግንቦት", "ሰኔ", "ሐምሌ", "ነሐሴ", "ጳጉሜን"
+  ],
+  "om": [ "Fulbaana", "Onkololeessa", "Sadaasa", "Muddee", "Amajjii", "Guraandhala", "Bitootessa", "Eebla", "Caamsaa", "Waxabajjii", "Adoolessa", "Hagayya", "Qaammee"
+  ],
+  "ti": [ "መስከረም", "ጥቅምቲ", "ሕዳር", "ታሕሳስ", "ጥሪ", "ለካቲት", "መጋቢት", "ሚያዝያ", "ግንቦት", "ሰነ", "ሓምለ", "ነሓሰ", "ጳጉሜን"
+  ],
+  "en": [ "Meskerem", "Tikimt", "Hidar", "Tahsas", "Tir", "Yekatit", "Megabit", "Miyazya", "Ginbot", "Sene", "Hamle", "Nehase", "Pagume"
+  ]
+ },
+ "gregorianMonths": {
+  "am": [ "ጃንዋሪ", "ፌብሩዋሪ", "ማርች", "ኤፕሪል", "ሜይ", "ጁን", "ጁላይ", "ኦገስት", "ሴፕቴምበር", "ኦክቶበር", "ኖቬምበር", "ዲሴምበር"
+  ],
+  "om": [ "January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"
+  ],
+  "ti": [ "ጃንዋሪ", "ፌብሩዋሪ", "ማርች", "ኤፕሪል", "ሜይ", "ጁን", "ጁላይ", "ኦገስት", "ሴፕቴምበር", "ኦክቶበር", "ኖቬምበር", "ዲሴምበር"
+  ],
+  "en": [ "January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"
+  ]
+ },
+ "hijriMonths": {
+  "am": [ "ሙሐረም", "ሰፈር", "ረቢዑል አወል", "ረቢዑ ሣኒ", "ጁማደል ኡላ", "ጁማደል አኺራ", "ረጀብ", "ሻዕባን", "ረመዳን", "ሸዋል", "ዙልቃዕዳ", "ዙልሒጃ"
+  ],
+  "om": [ "Muharram", "Safar", "Rabi al-Awwal", "Rabi al-Thani", "Jumada al-Ula", "Jumada al-Akhira", "Rajab", "Shaʼban", "Ramadan", "Shawwal", "Dhu al-Qaʼda", "Dhu al-Hijja"
+  ],
+  "ti": [ "ሙሐረም", "ሰፈር", "ረቢዑል አወል", "ረቢዑ ሣኒ", "ጁማደል ኡላ", "ጁማደል አኺራ", "ረጀብ", "ሻዕባን", "ረመዳን", "ሸዋል", "ዙልቃዕዳ", "ዙልሒጃ"
+  ],
+  "en": [ "Muharram", "Safar", "Rabi al-Awwal", "Rabi al-Thani", "Jumada al-Ula", "Jumada al-Akhira", "Rajab", "Shaʼban", "Ramadan", "Shawwal", "Dhu al-Qaʼda", "Dhu al-Hijja"
+  ]
+ },
+ "weekdays": {
+  "am": [ "ሰኞ", "ማክሰኞ", "ረቡዕ", "ሐሙስ", "ዓርብ", "ቅዳሜ", "እሑድ"
+  ],
+  "om": [ "Wiixata", "Kibxata", "Roobii", "Kamisa", "Jimaata", "Sanbata", "Dilbata"
+  ],
+  "ti": [ "ሰኑይ", "ሰሉስ", "ረቡዕ", "ሓሙስ", "ዓርቢ", "ቀዳም", "ሰንበት"
+  ],
+  "en": [ "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"
+  ]
+ },
+ "weekdaysShort": {
+  "am": [ "ሰኞ", "ማክ", "ረቡ", "ሐሙ", "ዓር", "ቅዳ", "እሑ"
+  ],
+  "om": [ "Wix", "Kib", "Rob", "Kam", "Jim", "San", "Dil"
+  ],
+  "ti": [ "ሰኑ", "ሰሉ", "ረቡ", "ሓሙ", "ዓር", "ቀዳ", "ሰን"
+  ],
+  "en": [ "Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"
+  ]
+ },
+ "periods": {
+  "am": [ "ጠዋት", "ከሰዓት", "ማታ", "ሌሊት"
+  ],
+  "om": [ "ganama", "waaree booda", "galgala", "halkan"
+  ],
+  "ti": [ "ንግሆ", "ድሕሪ ቀትሪ", "ምሸት", "ለይቲ"
+  ],
+  "en": [ "morning", "afternoon", "evening", "night"
+  ]
+ },
+ "evangelists": {
+  "am": [ "ዘመነ ዮሐንስ", "ዘመነ ማቴዎስ", "ዘመነ ማርቆስ", "ዘመነ ሉቃስ"
+  ],
+  "om": [ "Bara Yohannis", "Bara Maatewos", "Bara Maarqos", "Bara Luqaas"
+  ],
+  "ti": [ "ዘመነ ዮሃንስ", "ዘመነ ማቴዎስ", "ዘመነ ማርቆስ", "ዘመነ ሉቃስ"
+  ],
+  "en": [ "Year of John", "Year of Matthew", "Year of Mark", "Year of Luke"
+  ]
+ },
+ "monthColors": [
+  "#F2B705",
+  "#9BA01F",
+  "#E08A1E",
+  "#3D7DCA",
+  "#12A5A0",
+  "#C8313A",
+  "#8256B8",
+  "#E2567A",
+  "#EE6A2C",
+  "#5364B5",
+  "#1F8565",
+  "#57A63E",
+  "#A5479E"
+ ],
+ "tibeb": [
+  [ "2.....1", ".2...11", "..2.1.1", "...1.31", "2.1.133"
+  ],
+  [ "1.....2", "11...2.", ".11.2..", "2.113..", ".2.1133"
+  ],
+  [ "1..2..1", ".1..211", "..1.131", "2..1331", ".2.1313"
+  ],
+  [ "..1...1", ".1.1.12", "1...12.", ".2.12.3", "2.12.33"
+  ],
+  [ "1.....2", ".1...2.", "1.1.2.1", ".1.1.13", "1.1.133"
+  ],
+  [ "11..1..", "1..1.1.", "..1.3.1", ".1.3.31", "1.3.133"
+  ],
+  [ "2..1..2", "..111..", ".11.11.", "11.3.11", "1.333.1"
+  ],
+  [ ".2...1.", "2...111", "...11.1", ".211.3.", "211.333"
+  ],
+  [ "1...1..", ".1.1.1.", "2.1.3.1", ".1.3.3.", "1.3.1.3"
+  ],
+  [ "1.1.1.1", ".2...2.", "1.111.1", "..1.1.3", "1.1.133"
+  ],
+  [ "....1.1", "...1.1.", "2.1.1.3", ".2.1.33", "2.1.331"
+  ],
+  [ "1..1..1", ".11.11.", ".1.2.1.", "1.2.2.3", "..2.233"
+  ],
+  [ "2.1.2.1", ".1.2.1.", "1.2.1.3", ".2.1.3.", "2.1.3.1"
+  ]
+ ],
+ "holidays": [
+  { "id": "enkutatash", "cat": "national", "public": true, "rule": "fixed", "m": 1, "d": 1, "name": { "am": "እንቁጣጣሽ (አዲስ ዓመት)", "om": "Ayyaana Waggaa Haaraa", "ti": "ቅዱስ ዮሃንስ (ሓድሽ ዓመት)", "en": "Enkutatash (New Year)" }, "greet": { "am": "እንኳን ለአዲሱ ዓመት በሰላም አደረሳችሁ!", "om": "Baga Waggaa Haaraa nagaan geessan!", "ti": "እንቋዕ ናብ ሓድሽ ዓመት ብሰላም ኣብጸሓኩም!", "en": "Happy Ethiopian New Year!" }, "about": { "am": "ክረምት አልፎ አደይ አበባ የሚፈካበት የዓመቱ መጀመሪያ።", "om": null, "ti": null, "en": "The rains end, adey abeba daisies bloom, and the year begins." }
+  },
+  { "id": "demera", "cat": "orthodox", "public": false, "rule": "fixed", "m": 1, "d": 16, "name": { "am": "ደመራ", "om": "Dameeraa", "ti": "ደመራ", "en": "Demera (Meskel Eve)" }
+  },
+  { "id": "meskel", "cat": "orthodox", "public": true, "rule": "fixed", "m": 1, "d": 17, "name": { "am": "መስቀል", "om": "Ayyaana Masqalaa", "ti": "መስቀል", "en": "Meskel" }, "greet": { "am": "እንኳን ለመስቀል በዓል በሰላም አደረሳችሁ!", "om": "Baga Ayyaana Masqalaa nagaan geessan!", "ti": "እንቋዕ ናብ በዓል መስቀል ብሰላም ኣብጸሓኩም!", "en": "Happy Meskel!" }, "about": { "am": "ንግሥት እሌኒ እውነተኛውን መስቀል ያገኘችበት መታሰቢያ።", "om": null, "ti": null, "en": "Marks the finding of the True Cross by Queen Helena." }
+  },
+  { "id": "irreecha", "cat": "cultural", "public": false, "rule": "irreecha", "name": { "am": "ኢሬቻ", "om": "Irreecha", "ti": "ኢሬቻ", "en": "Irreecha" }, "greet": { "am": "እንኳን ለኢሬቻ በዓል በሰላም አደረሳችሁ!", "om": "Baga Ayyaana Irreechaa nagaan geessan!", "ti": "እንቋዕ ናብ በዓል ኢሬቻ ብሰላም ኣብጸሓኩም!", "en": "Happy Irreecha!" }, "about": { "am": "የኦሮሞ ሕዝብ የምስጋና በዓል፤ በሆራ አርሰዲ ይከበራል።", "om": null, "ti": null, "en": "The Oromo thanksgiving, celebrated at Hora Arsadi in Bishoftu." }
+  },
+  { "id": "tsion", "cat": "orthodox", "public": false, "rule": "fixed", "m": 3, "d": 21, "name": { "am": "ኅዳር ጽዮን", "om": "Tsiyoon Maariyaam", "ti": "ሕዳር ጽዮን", "en": "Hidar Tsion (Axum Tsion)" }
+  },
+  { "id": "nnp", "cat": "national", "public": false, "rule": "fixed", "m": 3, "d": 29, "name": { "am": "የብሔር ብሔረሰቦች ቀን", "om": "Guyyaa Sabaaf Sablammootaa", "ti": "መዓልቲ ብሄር ብሄረሰባት", "en": "Nations, Nationalities and Peoples’ Day" }
+  },
+  { "id": "kulubi", "cat": "orthodox", "public": false, "rule": "fixed", "m": 4, "d": 19, "name": { "am": "ቁልቢ ገብርኤል", "om": "Qulubbii Gabri’el", "ti": "ቁልቢ ገብርኤል", "en": "Kulubi Gabriel" }
+  },
+  { "id": "genna", "cat": "orthodox", "public": true, "rule": "genna", "name": { "am": "ገና (ልደት)", "om": "Ayyaana Qillee", "ti": "ልደት", "en": "Genna (Christmas)" }, "greet": { "am": "እንኳን ለብርሃነ ልደቱ በሰላም አደረሳችሁ!", "om": "Baga Ayyaana Qillee nagaan geessan!", "ti": "እንቋዕ ናብ በዓል ልደት ብሰላም ኣብጸሓኩም!", "en": "Merry Genna!" }, "about": { "am": "የኢየሱስ ክርስቶስ ልደት፤ የገና ጨዋታ ቀን።", "om": null, "ti": null, "en": "The Nativity, and the day of the hockey-like game that shares its name." }
+  },
+  { "id": "ketera", "cat": "orthodox", "public": false, "rule": "fixed", "m": 5, "d": 10, "name": { "am": "ከተራ", "om": "Katara", "ti": "ከተራ", "en": "Ketera (Timket Eve)" }
+  },
+  { "id": "timket", "cat": "orthodox", "public": true, "rule": "fixed", "m": 5, "d": 11, "name": { "am": "ጥምቀት", "om": "Ayyaana Cuuphaa", "ti": "ጥምቀት", "en": "Timket (Epiphany)" }, "greet": { "am": "እንኳን ለብርሃነ ጥምቀቱ በሰላም አደረሳችሁ!", "om": "Baga Ayyaana Cuuphaa nagaan geessan!", "ti": "እንቋዕ ናብ በዓል ጥምቀት ብሰላም ኣብጸሓኩም!", "en": "Happy Timket!" }, "about": { "am": "የኢየሱስ ክርስቶስ ጥምቀት መታሰቢያ፤ ታቦታት ወደ ጥምቀተ ባሕር ይወርዳሉ።", "om": null, "ti": null, "en": "Commemorates the baptism of Christ, with tabots carried to the water." }
+  },
+  { "id": "cana", "cat": "orthodox", "public": false, "rule": "fixed", "m": 5, "d": 12, "name": { "am": "ቃና ዘገሊላ", "om": "Qaanaa", "ti": "ቃና ዘገሊላ", "en": "Cana of Galilee" }
+  },
+  { "id": "martyrs", "cat": "national", "public": false, "rule": "fixed", "m": 6, "d": 12, "name": { "am": "የሰማዕታት ቀን", "om": "Guyyaa Wareegamtootaa", "ti": "መዓልቲ ሰማእታት", "en": "Martyrs’ Day" }
+  },
+  { "id": "adwa", "cat": "national", "public": true, "rule": "fixed", "m": 6, "d": 23, "name": { "am": "የዓድዋ ድል በዓል", "om": "Injifannoo Adwaa", "ti": "በዓል ዓወት ዓድዋ", "en": "Adwa Victory Day" }, "greet": { "am": "እንኳን ለዓድዋ ድል በዓል አደረሳችሁ!", "om": "Baga Guyyaa Injifannoo Adwaa geessan!", "ti": "እንቋዕ ናብ በዓል ዓወት ዓድዋ ኣብጸሓኩም!", "en": "Happy Adwa Victory Day!" }, "about": { "am": "በ1888 ዓ.ም. ኢትዮጵያ ወራሪውን የጣሊያን ጦር ድል ያደረገችበት ቀን።", "om": null, "ti": null, "en": "In 1896 Ethiopia defeated the invading Italian army at Adwa." }
+  },
+  { "id": "nineveh", "cat": "orthodox", "public": false, "rule": "easter", "offset": -69, "name": { "am": "ጾመ ነነዌ", "om": "Sooma Nanawwee", "ti": "ጾመ ነነዌ", "en": "Fast of Nineveh" }
+  },
+  { "id": "abiytsom", "cat": "orthodox", "public": false, "rule": "easter", "offset": -55, "name": { "am": "ዐቢይ ጾም", "om": "Sooma Guddaa", "ti": "ዓቢይ ጾም", "en": "Great Lent begins" }
+  },
+  { "id": "debrezeit", "cat": "orthodox", "public": false, "rule": "easter", "offset": -28, "name": { "am": "ደብረ ዘይት", "om": "Dabra Zayit", "ti": "ደብረ ዘይት", "en": "Debre Zeit" }
+  },
+  { "id": "hosanna", "cat": "orthodox", "public": false, "rule": "easter", "offset": -7, "name": { "am": "ሆሣዕና", "om": "Hosaa’inaa", "ti": "ሆሳእና", "en": "Hosanna (Palm Sunday)" }
+  },
+  { "id": "siklet", "cat": "orthodox", "public": true, "rule": "easter", "offset": -2, "name": { "am": "ስቅለት", "om": "Fannoo", "ti": "ስቅለት", "en": "Siklet (Good Friday)" }
+  },
+  { "id": "fasika", "cat": "orthodox", "public": true, "rule": "easter", "offset": 0, "name": { "am": "ፋሲካ (ትንሣኤ)", "om": "Ayyaana Faasikaa", "ti": "ፋሲካ (ትንሳኤ)", "en": "Fasika (Easter)" }, "greet": { "am": "እንኳን ለብርሃነ ትንሣኤው በሰላም አደረሳችሁ!", "om": "Baga Ayyaana Faasikaa nagaan geessan!", "ti": "እንቋዕ ናብ በዓል ትንሳኤ ብሰላም ኣብጸሓኩም!", "en": "Happy Fasika!" }, "about": { "am": "የክርስቶስ ትንሣኤ፤ የ55 ቀን ጾም የሚፈታበት።", "om": null, "ti": null, "en": "The Resurrection, ending the 55-day fast." }
+  },
+  { "id": "labour", "cat": "national", "public": true, "rule": "fixed", "m": 8, "d": 23, "name": { "am": "የሠራተኞች ቀን", "om": "Guyyaa Hojjettootaa", "ti": "መዓልቲ ሰራሕተኛታት", "en": "Labour Day" }
+  },
+  { "id": "patriots", "cat": "national", "public": true, "rule": "fixed", "m": 8, "d": 27, "name": { "am": "የአርበኞች ድል ቀን", "om": "Guyyaa Injifannoo Arbanyootaa", "ti": "መዓልቲ ዓወት ሓርበኛታት", "en": "Patriots’ Victory Day" }, "greet": { "am": "እንኳን ለአርበኞች የድል በዓል አደረሳችሁ!", "om": "Baga Guyyaa Injifannoo Arbanyootaa geessan!", "ti": "እንቋዕ ናብ መዓልቲ ዓወት ሓርበኛታት ኣብጸሓኩም!", "en": "Happy Patriots’ Victory Day!" }, "about": { "am": "በ1933 ዓ.ም. ኢትዮጵያ ከፋሽስት ወረራ ነጻ የወጣችበት።", "om": null, "ti": null, "en": "Marks the 1941 liberation from Fascist occupation." }
+  },
+  { "id": "lideta", "cat": "orthodox", "public": false, "rule": "fixed", "m": 9, "d": 1, "name": { "am": "ልደታ ለማርያም", "om": "Lidataa Maariyaam", "ti": "ልደታ ንማርያም", "en": "Lideta Maryam" }
+  },
+  { "id": "rikbe", "cat": "orthodox", "public": false, "rule": "easter", "offset": 24, "name": { "am": "ርክበ ካህናት", "om": "Rikba Kaahinaat", "ti": "ርክበ ካህናት", "en": "Rikbe Kahnat" }
+  },
+  { "id": "erget", "cat": "orthodox", "public": false, "rule": "easter", "offset": 39, "name": { "am": "ዕርገት", "om": "Irgat", "ti": "ዕርገት", "en": "Erget (Ascension)" }
+  },
+  { "id": "peraklitos", "cat": "orthodox", "public": false, "rule": "easter", "offset": 49, "name": { "am": "ጰራቅሊጦስ", "om": "Phaaraaqlixoos", "ti": "ጰራቅሊጦስ", "en": "Peraklitos (Pentecost)" }
+  },
+  { "id": "hawaryat", "cat": "orthodox", "public": false, "rule": "easter", "offset": 50, "name": { "am": "ጾመ ሐዋርያት", "om": "Sooma Ergamootaa", "ti": "ጾመ ሓዋርያት", "en": "Fast of the Apostles" }
+  },
+  { "id": "hamlegabriel", "cat": "orthodox", "public": false, "rule": "fixed", "m": 11, "d": 19, "name": { "am": "ሐምሌ ገብርኤል", "om": "Gabri’el Adoolessaa", "ti": "ሓምለ ገብርኤል", "en": "Hamle Gabriel" }
+  },
+  { "id": "buhe", "cat": "orthodox", "public": false, "rule": "fixed", "m": 12, "d": 13, "name": { "am": "ቡሄ (ደብረ ታቦር)", "om": "Buhee", "ti": "ቡሄ", "en": "Buhe (Transfiguration)" }, "greet": { "am": "እንኳን ለቡሄ በዓል በሰላም አደረሳችሁ!", "om": "Baga Ayyaana Buhee nagaan geessan!", "ti": "እንቋዕ ናብ በዓል ቡሄ ብሰላም ኣብጸሓኩም!", "en": "Happy Buhe!" }, "about": { "am": "ልጆች ሆያ ሆዬ የሚጨፍሩበት፣ ችቦ የሚበራበት ቀን።", "om": null, "ti": null, "en": "Children sing Hoya Hoye door to door and torches are lit." }
+  },
+  { "id": "filseta", "cat": "orthodox", "public": false, "rule": "fixed", "m": 12, "d": 16, "name": { "am": "ፍልሰታ ለማርያም · አሸንዳ", "om": "Filsataa", "ti": "ፍልሰታ · ኣሸንዳ", "en": "Filseta · Ashenda" }, "greet": { "am": "እንኳን ለፍልሰታ ለማርያም በዓል በሰላም አደረሳችሁ!", "om": "Baga Ayyaana Filsataa nagaan geessan!", "ti": "እንቋዕ ናብ በዓል ኣሸንዳ ብሰላም ኣብጸሓኩም!", "en": "Happy Filseta and Ashenda!" }, "about": { "am": "የእመቤታችን ዕርገት፤ በትግራይና በአካባቢው አሸንዳ ይከበራል።", "om": null, "ti": null, "en": "The Assumption of Mary; girls celebrate Ashenda across the north." }
+  },
+  { "id": "hijrinew", "cat": "islamic", "public": false, "rule": "hijri", "m": 1, "d": 1, "name": { "am": "የሒጅራ አዲስ ዓመት", "om": "Waggaa Haaraa Hijiraa", "ti": "ሓድሽ ዓመት ሂጅራ", "en": "Islamic New Year" }
+  },
+  { "id": "ashura", "cat": "islamic", "public": false, "rule": "hijri", "m": 1, "d": 10, "name": { "am": "ዓሹራ", "om": "Aashuuraa", "ti": "ዓሹራ", "en": "Ashura" }
+  },
+  { "id": "mawlid", "cat": "islamic", "public": true, "rule": "hijri", "m": 3, "d": 12, "name": { "am": "መውሊድ", "om": "Mawlida", "ti": "መውሊድ", "en": "Mawlid" }, "greet": { "am": "እንኳን ለመውሊድ በዓል በሰላም አደረሳችሁ!", "om": "Baga Ayyaana Mawlidaa nagaan geessan!", "ti": "እንቋዕ ናብ በዓል መውሊድ ብሰላም ኣብጸሓኩም!", "en": "Mawlid Mubarak!" }, "about": { "am": "የነቢዩ ሙሐመድ (ሰ.ዐ.ወ) ልደት።", "om": null, "ti": null, "en": "The birthday of the Prophet Muhammad." }
+  },
+  { "id": "ramadan", "cat": "islamic", "public": false, "rule": "hijri", "m": 9, "d": 1, "name": { "am": "ረመዳን", "om": "Ramadaana", "ti": "ረመዳን", "en": "Ramadan begins" }, "greet": { "am": "ረመዳን ሙባረክ!", "om": "Ramadaana Mubaarak!", "ti": "ረመዳን ሙባረክ!", "en": "Ramadan Mubarak!" }
+  },
+  { "id": "eidfitr", "cat": "islamic", "public": true, "rule": "hijri", "m": 10, "d": 1, "name": { "am": "ዒድ አል ፈጥር", "om": "Iid Al-Faxir", "ti": "ዒድ ኣል ፈጥር", "en": "Eid al-Fitr" }, "greet": { "am": "ዒድ ሙባረክ!", "om": "Iid Mubaarak!", "ti": "ዒድ ሙባረክ!", "en": "Eid Mubarak!" }, "about": { "am": "የረመዳን ጾም የሚፈታበት በዓል።", "om": null, "ti": null, "en": "The feast that ends the month of Ramadan." }
+  },
+  { "id": "arafa", "cat": "islamic", "public": false, "rule": "hijri", "m": 12, "d": 9, "name": { "am": "የዐረፋ ቀን", "om": "Guyyaa Arafaa", "ti": "መዓልቲ ዓረፋ", "en": "Day of Arafah" }
+  },
+  { "id": "eidadha", "cat": "islamic", "public": true, "rule": "hijri", "m": 12, "d": 10, "name": { "am": "ዒድ አል አድሓ (ዐረፋ)", "om": "Iid Al-Adhaa (Arafaa)", "ti": "ዒድ ኣል ኣድሓ (ዓረፋ)", "en": "Eid al-Adha (Arefa)" }, "greet": { "am": "ዒድ አል አድሓ ሙባረክ!", "om": "Iid Al-Adhaa Mubaarak!", "ti": "ዒድ ኣል ኣድሓ ሙባረክ!", "en": "Eid al-Adha Mubarak!" }, "about": { "am": "የመሥዋዕት በዓል።", "om": null, "ti": null, "en": "The Feast of Sacrifice." }
+  }
+ ],
+ "saints": [
+  { "am": "ልደታ ለማርያም", "en": "Lideta Maryam"
+  },
+  { "am": "ቅዱስ ታዴዎስ", "en": "St Thaddeus"
+  },
+  { "am": "በዓታ ለማርያም", "en": "Beata Maryam"
+  },
+  { "am": "ዮሐንስ ወልደ ነጎድጓድ", "en": "John, Son of Thunder"
+  },
+  { "am": "አቡነ ገብረ መንፈስ ቅዱስ · ጴጥሮስ ወጳውሎስ", "en": "Abune Gebre Menfes Kidus · Peter and Paul"
+  },
+  { "am": "ኢየሱስ · ቁስቋም", "en": "Iyesus · Kuskuam"
+  },
+  { "am": "ቅድስት ሥላሴ", "en": "Holy Trinity"
+  },
+  { "am": "አባ ኪሮስ · አርባዕቱ እንስሳ", "en": "Abba Kiros · Four Living Creatures"
+  },
+  { "am": "ቅዱስ ቶማስ", "en": "St Thomas"
+  },
+  { "am": "ቅዱስ መስቀል", "en": "Holy Cross"
+  },
+  { "am": "ሐና ወኢያቄም", "en": "Hanna and Iyakem"
+  },
+  { "am": "ቅዱስ ሚካኤል", "en": "St Michael"
+  },
+  { "am": "እግዚአብሔር አብ", "en": "God the Father"
+  },
+  { "am": "አቡነ አረጋዊ · ገብረ ክርስቶስ", "en": "Abune Aregawi · Gebre Kristos"
+  },
+  { "am": "ቅዱስ ቂርቆስ", "en": "St Kirkos"
+  },
+  { "am": "ኪዳነ ምሕረት", "en": "Kidane Mihret"
+  },
+  { "am": "ቅዱስ እስጢፋኖስ", "en": "St Stephen"
+  },
+  { "am": "አቡነ ኤዎስጣቴዎስ", "en": "Abune Ewostatewos"
+  },
+  { "am": "ቅዱስ ገብርኤል", "en": "St Gabriel"
+  },
+  { "am": "ሕንጸተ ቤተ ክርስቲያን", "en": "Building of the Church"
+  },
+  { "am": "እመቤታችን ማርያም", "en": "St Mary"
+  },
+  { "am": "ቅዱስ ዑራኤል", "en": "St Urael"
+  },
+  { "am": "ቅዱስ ጊዮርጊስ", "en": "St George"
+  },
+  { "am": "አቡነ ተክለ ሃይማኖት", "en": "Abune Tekle Haymanot"
+  },
+  { "am": "ቅዱስ መርቆሬዎስ", "en": "St Mercurius"
+  },
+  { "am": "ቅዱስ ዮሴፍ", "en": "St Joseph"
+  },
+  { "am": "መድኃኔ ዓለም", "en": "Medhane Alem (Saviour)"
+  },
+  { "am": "አማኑኤል", "en": "Amanuel"
+  },
+  { "am": "በዓለ ወልድ", "en": "Bale Wold"
+  },
+  { "am": "ቅዱስ ማርቆስ", "en": "St Mark"
+  }
+ ],
+ "fasts": {
+  "nineveh": { "am": "ጾመ ነነዌ", "om": "Sooma Nanawwee", "ti": "ጾመ ነነዌ", "en": "Fast of Nineveh"
+  },
+  "lent": { "am": "ዐቢይ ጾም", "om": "Sooma Guddaa", "ti": "ዓቢይ ጾም", "en": "Great Lent"
+  },
+  "apostles": { "am": "ጾመ ሐዋርያት", "om": "Sooma Ergamootaa", "ti": "ጾመ ሓዋርያት", "en": "Fast of the Apostles"
+  },
+  "filseta": { "am": "ጾመ ፍልሰታ", "om": "Sooma Filsataa", "ti": "ጾመ ፍልሰታ", "en": "Fast of Filseta"
+  },
+  "nativity": { "am": "ጾመ ነቢያት", "om": "Sooma Raajotaa", "ti": "ጾመ ነቢያት", "en": "Prophets’ Fast"
+  },
+  "gahad": { "am": "ገሃድ", "om": "Gahaad", "ti": "ገሃድ", "en": "Gahad"
+  },
+  "weekly": { "am": "የረቡዕና ዓርብ ጾም", "om": "Sooma Roobii fi Jimaataa", "ti": "ጾመ ረቡዕን ዓርብን", "en": "Wednesday and Friday fast"
+  },
+  "ramadan": { "am": "ረመዳን", "om": "Ramadaana", "ti": "ረመዳን", "en": "Ramadan"
+  }
+ },
+ "ui": {
+  "week": { "am": "ሳምንት", "om": "Torban", "ti": "ሰሙን", "en": "WEEK"
+  },
+  "today": { "am": "ዛሬ", "om": "Har’a", "ti": "ሎሚ", "en": "Today"
+  },
+  "tomorrow": { "am": "ነገ", "om": "Bor", "ti": "ጽባሕ", "en": "Tomorrow"
+  },
+  "days": { "am": "{n} ቀን", "om": "guyyaa {n}", "ti": "{n} መዓልቲ", "en": "{n} days"
+  },
+  "sampleEvent": { "am": "የሰላም ልደት", "om": "Guyyaa dhaloota Caaltuu", "ti": "ልደት ሰላም", "en": "Selam’s birthday"
+  },
+  "daysLeft": { "am": "ቀን ቀርቶታል", "om": "guyyaatu hafe", "ti": "መዓልቲ ተሪፉ", "en": "days to go"
+  },
+  "dayOf": { "am": "ቀን {a} ከ {b}", "om": "Guyyaa {a} / {b}", "ti": "መዓልቲ {a} ካብ {b}", "en": "Day {a} of {b}"
+  },
+  "noFast": { "am": "ዛሬ ጾም የለም", "om": "Har’a soomni hin jiru", "ti": "ሎሚ ጾም የለን", "en": "No fast today"
+  },
+  "nextFast": { "am": "ቀጣይ ጾም", "om": "Sooma itti aanu", "ti": "ቀጻሊ ጾም", "en": "Next fast"
+  },
+  "upcoming": { "am": "በቅርቡ", "om": "Dhihootti", "ti": "ቀረባ", "en": "Coming up"
+  },
+  "noEvents": { "am": "ምንም ዝግጅት የለም", "om": "Sagantaan hin jiru", "ti": "ዝኾነ መደብ የለን", "en": "Nothing planned"
+  },
+  "addEvent": { "am": "በመተግበሪያው ውስጥ ቀን ይምረጡ", "om": "App keessatti guyyaa filadhu", "ti": "ኣብቲ መተግበሪ መዓልቲ ምረጹ", "en": "Pin an event in the app"
+  },
+  "ec": { "am": "ዓ.ም.", "om": "A.L.I", "ti": "ዓ.ም.", "en": "E.C."
+  },
+  "yearLeft": { "am": "ቀን ይቀራል", "om": "guyyaatu hafe", "ti": "መዓልቲ ይተርፍ", "en": "days left"
+  },
+  "reminder": { "am": "ማስታወሻ", "om": "Yaadachiisa", "ti": "መዘኻኸሪ", "en": "Reminder"
+  }
+ },
+ "hijriTable": {
+  "firstYear": 1400,
+  "startJdn": 2444199,
+  "masks": [ 2725, 2635, 1175, 2359, 694, 2421, 3433, 3410, 3221, 2347, 603, 1243, 2517, 1490, 3493, 3402, 2709, 1357, 2733, 938, 3026, 3012, 2953, 2709, 1325, 1453, 2922, 1748, 3529, 3474, 2726, 2390, 686, 1389, 874, 2901, 2730, 2381, 1181, 2397, 698, 1461, 1450, 3413, 2714, 2350, 622, 1373, 2778, 1748, 1701, 2855, 2637, 1197, 1389, 2906, 1876, 3913, 3730, 3366, 2646, 854, 1717, 2986, 2962, 2853, 1675, 2715, 1370, 2778, 1460, 3497, 2898, 2714, 1334, 630, 1397, 2802, 1748, 1705, 1365, 685, 1213, 2490, 1396, 2921, 2898, 2709, 1325, 2653, 1242, 2777, 1714, 3733, 3626, 3222, 2350, 2733, 1386, 3429, 3402
+  ]
+ }
+}
