@@ -59,7 +59,7 @@ class SettingsScreen extends StatelessWidget {
         const SizedBox(height: 4),
         Text(app.t('openSource'), textAlign: TextAlign.center, style: sans(14, color: t.sub, height: 1.5)),
         const SizedBox(height: 4),
-        Text('2.0.0', textAlign: TextAlign.center, style: sans(13, color: t.sub)),
+        Text('2.0.1', textAlign: TextAlign.center, style: sans(13, color: t.sub)),
       ]),
     );
   }

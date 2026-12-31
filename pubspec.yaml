@@ -2,7 +2,7 @@ name: zare
 description: "The Ethiopian calendar for your home screen."
 publish_to: "none"
 
-version: 2.0.0+2
+version: 2.0.1+3
 
 environment:
   sdk: ^3.8.1
